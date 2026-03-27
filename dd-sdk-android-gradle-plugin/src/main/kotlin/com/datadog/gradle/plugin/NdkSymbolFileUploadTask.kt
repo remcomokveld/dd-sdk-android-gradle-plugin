@@ -133,7 +133,7 @@ internal abstract class NdkSymbolFileUploadTask @Inject constructor(
                         variant
                     )
 
-                    task.buildId.set(buildIdTask.lazyBuildIdProvider(providerFactory))
+                    task.buildId.set(buildIdTask.lazyBuildIdProvider(providerFactory, project.logger))
                 }
             }
         }

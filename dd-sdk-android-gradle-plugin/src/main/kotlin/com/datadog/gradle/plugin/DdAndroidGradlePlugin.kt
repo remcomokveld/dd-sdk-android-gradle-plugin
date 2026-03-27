@@ -279,7 +279,7 @@ class DdAndroidGradlePlugin @Inject constructor(
                     variant
                 )
 
-                uploadTask.buildId.set(buildIdGenerationTask.lazyBuildIdProvider(providerFactory))
+                uploadTask.buildId.set(buildIdGenerationTask.lazyBuildIdProvider(providerFactory, target.logger))
                 uploadTask.mappingFilePackagesAliases = extensionConfiguration.mappingFilePackageAliases
                 uploadTask.mappingFileTrimIndents = extensionConfiguration.mappingFileTrimIndents
                 if (!extensionConfiguration.ignoreDatadogCiFileConfig) {

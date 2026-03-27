@@ -9,6 +9,7 @@ package com.datadog.gradle.plugin.internal
 import com.android.build.gradle.tasks.ExternalNativeBuildTask
 import com.datadog.gradle.plugin.GenerateBuildIdTask
 import org.gradle.api.file.DirectoryProperty
+import org.gradle.api.logging.Logger
 import org.gradle.api.provider.Provider
 import org.gradle.api.provider.ProviderFactory
 import org.gradle.api.tasks.TaskProvider
@@ -34,7 +35,7 @@ internal fun ExternalNativeBuildTask.getSearchObjDirs(providerFactory: ProviderF
     }
 }
 
-internal fun TaskProvider<GenerateBuildIdTask>.lazyBuildIdProvider(providerFactory: ProviderFactory): Provider<String> {
+internal fun TaskProvider<GenerateBuildIdTask>.lazyBuildIdProvider(providerFactory: ProviderFactory, logger: Logger): Provider<String> {
     // upload task shouldn't depend on the build ID generation task, but only read its property,
     // because upload task may be triggered after assemble task and we don't want to re-generate
     // build ID, because it will be different then from the one which is already embedded in
@@ -43,6 +44,7 @@ internal fun TaskProvider<GenerateBuildIdTask>.lazyBuildIdProvider(providerFacto
         it.buildIdFile.flatMap {
             providerFactory.provider {
                 val file = it.asFile
+                logger.warn("Reading config from $file")
                 if (file.exists()) {
                     file.readText().trim()
                 } else {
